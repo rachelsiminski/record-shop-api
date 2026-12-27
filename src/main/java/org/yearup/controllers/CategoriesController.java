@@ -54,7 +54,7 @@ public class CategoriesController
         return products;
     }
 
-    @PostMapping
+    @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
