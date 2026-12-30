@@ -64,3 +64,9 @@ An online record store with a Java Spring Boot API, a MySQL database and a web f
 ```
 
 ## Screenshots
+![Record Shop Home Page](images/record-shop-home.png)
+![Record Shop CDs Filter](images/record-shop-cds.png)
+![Record Shop Accessories and Minimum Price Filter](images/record-shop-accessories-and-minprice.png)
+![Record Shop Cart](images/record-shop-cart.png)
+![Record Shop Checkout](images/record-shop-checkout.png)
+![Record Shop Profile](images/record-shop-profile.png)
