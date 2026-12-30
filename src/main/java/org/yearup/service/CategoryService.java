@@ -2,7 +2,6 @@ package org.yearup.service;
 
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
-import org.yearup.models.Product;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
