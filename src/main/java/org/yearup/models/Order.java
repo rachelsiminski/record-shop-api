@@ -34,9 +34,6 @@ public class Order
     @Column(name = "shipping_amount")
     private BigDecimal shippingAmount;
 
-    public Order() {
-    }
-
     public Order(int orderId, int userId, LocalDateTime date, String address, String city, String state, String zip, BigDecimal shippingAmount) {
         this.orderId = orderId;
         this.userId = userId;
