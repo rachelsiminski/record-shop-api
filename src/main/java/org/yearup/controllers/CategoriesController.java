@@ -71,7 +71,6 @@ public class CategoriesController
         return categoryService.update(id, category);
     }
 
-
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
