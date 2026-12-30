@@ -45,6 +45,15 @@ public class OrderService {
         order.setZip(profile.getZip());
         order.setShippingAmount(BigDecimal.ZERO);
         Order savedOrder = orderRepository.save(order);
+        for (ShoppingCartItem item : cart.getItems().values()) {
+            OrderLineItem lineItem = new OrderLineItem();
+            lineItem.setOrderId(savedOrder.getOrderId());
+            lineItem.setProductId(item.getProductId());
+            lineItem.setSalesPrice(item.getProduct().getPrice());
+            lineItem.setQuantity(item.getQuantity());
+            lineItem.setDiscount(BigDecimal.ZERO);
+            orderLineItemRepository.save(lineItem);
+        }
         shoppingCartService.clearCart(userId);
         return savedOrder;
     }
