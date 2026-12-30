@@ -10,8 +10,6 @@ import java.util.List;
 public interface ShoppingCartRepository extends JpaRepository<CartItem, Integer>
 {
     List<CartItem> findByUserId(int userId);
-
     CartItem findByUserIdAndProductId(int userId, int productId);
-
     void deleteByUserId(int userId);
 }

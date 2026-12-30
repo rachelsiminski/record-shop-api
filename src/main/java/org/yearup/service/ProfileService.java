@@ -14,6 +14,10 @@ public class ProfileService
         this.profileRepository = profileRepository;
     }
 
+    public Profile getByUserId(int userId) {
+        return profileRepository.findById(userId).orElse(null);
+    }
+
     public Profile create(Profile profile)
     {
         return profileRepository.save(profile);
