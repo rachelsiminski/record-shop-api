@@ -18,8 +18,23 @@ public class ProfileService
         return profileRepository.findById(userId).orElse(null);
     }
 
-    public Profile create(Profile profile)
-    {
+    public Profile create(Profile profile) {
         return profileRepository.save(profile);
+    }
+
+    public Profile update(int userId, Profile profile) {
+        Profile existing = getByUserId(userId);
+        if (existing == null) {
+            return null;
+        }
+        existing.setFirstName(profile.getFirstName());
+        existing.setLastName(profile.getLastName());
+        existing.setPhone(profile.getPhone());
+        existing.setEmail(profile.getEmail());
+        existing.setAddress(profile.getAddress());
+        existing.setCity(profile.getCity());
+        existing.setState(profile.getState());
+        existing.setZip(profile.getZip());
+        return profileRepository.save(existing);
     }
 }
