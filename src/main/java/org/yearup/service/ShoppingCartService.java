@@ -33,4 +33,27 @@ public class ShoppingCartService
     }
 
     // add additional methods here
+    public void addProduct(int userId, int productId)
+    {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (row == null) {
+            row = new CartItem();
+            row.setUserId(userId);
+            row.setProductId(productId);
+            row.setQuantity(1);
+        } else {
+            row.setQuantity(row.getQuantity() + 1);
+        }
+        shoppingCartRepository.save(row);
+    }
+
+    public void updateQuantity(int userId, int productId, int quantity) {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (row != null) {
+            row.setQuantity(quantity);
+            shoppingCartRepository.save(row);
+        }
+    }
+
+
 }
