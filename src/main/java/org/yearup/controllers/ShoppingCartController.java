@@ -17,7 +17,7 @@ import java.security.Principal;
 // convert this class to a REST controller
 // only logged in users should have access to these actions
 @RestController
-@RequestMapping("shopping_cart")
+@RequestMapping("cart")
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
 public class ShoppingCartController {
@@ -38,7 +38,7 @@ public class ShoppingCartController {
         return user.getId();
     }
 
-    @GetMapping("/cart")
+    @GetMapping("")
     // each method in this controller requires a Principal object as a parameter
     public ShoppingCart getCart(Principal principal) {
         int userId = getUserId(principal);
@@ -62,9 +62,7 @@ public class ShoppingCartController {
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
     @PutMapping("products/{productId}")
-    public ShoppingCart updateProduct(@PathVariable int productId,
-                                      @RequestBody ShoppingCartItem item,
-                                      Principal principal) {
+    public ShoppingCart updateProduct(@PathVariable int productId, @RequestBody ShoppingCartItem item, Principal principal) {
         int userId = getUserId(principal);
         ShoppingCart cart = shoppingCartService.getByUserId(userId);
         if (!cart.getItems().containsKey(productId)) {
@@ -81,7 +79,6 @@ public class ShoppingCartController {
     {
         int userId = getUserId(principal);
         shoppingCartService.clearCart(userId);
-
         return shoppingCartService.getByUserId(userId);
     }
 
