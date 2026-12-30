@@ -26,6 +26,9 @@ public class OrderLineItem {
     @Column(name = "discount")
     private BigDecimal discount;
 
+    public OrderLineItem() {
+    }
+
     public OrderLineItem(int orderLineItemId, int orderId, int productId, BigDecimal salesPrice, int quantity, BigDecimal discount) {
         this.orderLineItemId = orderLineItemId;
         this.orderId = orderId;
