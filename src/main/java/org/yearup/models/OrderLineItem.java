@@ -5,8 +5,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "order_line_items")
-public class OrderLineItem
-{
+public class OrderLineItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_line_item_id")
